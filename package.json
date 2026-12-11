@@ -1,0 +1,11 @@
+{
+  "name": "kode-kombat-react-render-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22 <23" },
+  "scripts": { "build": "node build.mjs", "start": "node serve.mjs" },
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

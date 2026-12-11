@@ -1,0 +1,5 @@
+import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';import{fileURLToPath}from'node:url';
+const base=path.join(path.dirname(fileURLToPath(import.meta.url)),'dist');
+const server=http.createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const file=path.resolve(base,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(base+path.sep)){res.writeHead(403);res.end('Forbidden');return}const body=await fs.readFile(file);res.setHeader('Content-Type',{'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}[path.extname(file)]||'application/octet-stream');res.setHeader('X-Content-Type-Options','nosniff');res.end(body)}catch{res.writeHead(404);res.end('Not found')}});
+const port=Number(process.env.PORT??54244);if(!Number.isInteger(port)||port<0||port>65535)throw Error('PORT must be an integer0–65535');
+server.listen(port,'127.0.0.1',()=>console.log('Practice server: http://127.0.0.1:'+server.address().port));
